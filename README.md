@@ -59,45 +59,41 @@ Built for the **Hack2Skill International Hackathon**, demonstrating deep integra
 
 ## 🏗️ Architecture
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                     CLIENT (React 18 + Vite)                        │
-│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ │
-│  │  Chat UI │ │ Timeline │ │  Maps    │ │Calendar  │ │  Admin   │ │
-│  └────┬─────┘ └────┬─────┘ └────┬─────┘ └────┬─────┘ └────┬─────┘ │
-│       │            │            │            │            │         │
-│  ┌────▼────────────▼────────────▼────────────▼────────────▼──────┐ │
-│  │           Zustand Store + TanStack Query + Axios               │ │
-│  └─────────────────────────────┬──────────────────────────────────┘ │
-└────────────────────────────────│────────────────────────────────────┘
-                                 │ HTTPS / REST API
-┌────────────────────────────────▼────────────────────────────────────┐
-│                    SERVER (Express.js + Node.js)                     │
-│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ │
-│  │/api/auth │ │/api/chat │ │/api/      │ │/api/user │ │/api/     │ │
-│  │          │ │          │ │elections  │ │          │ │admin     │ │
-│  └────┬─────┘ └────┬─────┘ └────┬─────┘ └────┬─────┘ └────┬─────┘ │
-│       │            │            │            │            │         │
-│  ┌────▼────────────▼────────────▼────────────▼────────────▼──────┐ │
-│  │  Passport JWT | Helmet | CORS | Rate Limiter | Morgan | Winston │ │
-│  └─────────────────────────────┬──────────────────────────────────┘ │
-└────────────────────────────────│────────────────────────────────────┘
-                                 │
-           ┌─────────────────────▼─────────────────────┐
-           │           Google Cloud Platform             │
-           │  ┌──────────┐ ┌──────────┐ ┌────────────┐ │
-           │  │  Gemini  │ │  Maps /  │ │  Calendar  │ │
-           │  │ 1.5 Flash│ │  Places  │ │  API v3    │ │
-           │  └──────────┘ └──────────┘ └────────────┘ │
-           │  ┌──────────┐ ┌──────────┐                │
-           │  │  OAuth   │ │   GA4    │                │
-           │  │   GIS    │ │Analytics │                │
-           │  └──────────┘ └──────────┘                │
-           └───────────────────────────────────────────┘
-                                 │
-           ┌─────────────────────▼─────────────────────┐
-           │           MongoDB Atlas (Database)          │
-           └───────────────────────────────────────────┘
+```text
+┌──────────────────────────────────────────────────────────────────────────────────┐
+│                             CLIENT (React 18 + Vite)                             │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌───────────┐  │
+│  │  Chat UI │ │ Timeline │ │  Maps    │ │Calendar  │ │  Admin   │ │  Profile  │  │
+│  └────┬─────┘ └────┬─────┘ └────┬─────┘ └────┬─────┘ └────┬─────┘ └─────┬─────┘  │
+│       │            │            │            │            │             │        │
+│  ┌────▼────────────▼────────────▼────────────▼────────────▼─────────────▼─────┐  │
+│  │            Zustand Store (Auth/UI/Chat) + TanStack Query + Axios           │  │
+│  └─────────────────────────────────────┬──────────────────────────────────────┘  │
+└────────────────────────────────────────│─────────────────────────────────────────┘
+                                         │ HTTPS / REST API
+┌────────────────────────────────────────▼─────────────────────────────────────────┐
+│                          SERVER (Express.js + Node.js)                           │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌───────────┐  │
+│  │/api/auth │ │/api/chat │ │/api/      │ │/api/user │ │/api/     │ │/api/     │  │
+│  │          │ │          │ │elections  │ │          │ │admin     │ │health    │  │
+│  └────┬─────┘ └────┬─────┘ └────┬─────┘ └────┬─────┘ └────┬─────┘ └─────┬─────┘  │
+│       │            │            │            │            │             │        │
+│  ┌────▼────────────▼────────────▼────────────▼────────────▼─────────────▼─────┐  │
+│  │    Passport JWT | Helmet | CORS | Rate Limiter | Morgan | Winston Logger   │  │
+│  └─────────────────────────────────────┬──────────────────────────────────────┘  │
+└────────────────────────────────────────│─────────────────────────────────────────┘
+                                         │
+             ┌───────────────────────────▼───────────────────────────┐
+             │                 Google Cloud Platform                 │
+             │  ┌──────────┐ ┌──────────┐ ┌────────────┐ ┌────────┐  │
+             │  │  Gemini  │ │  Maps /  │ │  Calendar  │ │  GA4   │  │
+             │  │ 1.5 Flash│ │  Places  │ │  API v3    │ │        │  │
+             │  └──────────┘ └──────────┘ └────────────┘ └────────┘  │
+             └───────────────────────────────────────────────────────┘
+                                         │
+             ┌───────────────────────────▼───────────────────────────┐
+             │                MongoDB Atlas (Database)               │
+             └───────────────────────────────────────────────────────┘
 ```
 
 ---
@@ -248,55 +244,101 @@ Navigate to **APIs & Services → Library** and enable:
 
 ---
 
+## 🚀 Deployment Guide
+
+### 1. Database (MongoDB Atlas)
+1. Create a free cluster on [MongoDB Atlas](https://www.mongodb.com/atlas).
+2. Under **Network Access**, add `0.0.0.0/0` (Allow access from anywhere).
+3. Create a Database User and save the password.
+4. Get your connection string (e.g., `mongodb+srv://user:pass@cluster.mongodb.net/electaguide`).
+
+### 2. Backend (Render / Railway)
+1. Push your code to GitHub.
+2. Sign up for [Render](https://render.com) or [Railway](https://railway.app).
+3. Create a **Web Service**.
+4. Set the Root Directory to `backend`.
+5. Build Command: `npm install`
+6. Start Command: `npm start`
+7. Add Environment Variables:
+   - `MONGODB_URI`, `JWT_SECRET`, `REFRESH_TOKEN_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_GEMINI_API_KEY`
+   - `NODE_ENV=production`
+   - `PORT=5000`
+   - `CLIENT_URL=https://your-frontend.vercel.app`
+8. Deploy and note the backend URL.
+
+### 3. Frontend (Vercel / Netlify)
+1. Sign up for [Vercel](https://vercel.com) or [Netlify](https://www.netlify.com).
+2. Import the GitHub repository.
+3. Set the Framework Preset to **Vite**.
+4. Set the Root Directory to `frontend`.
+5. Build Command: `npm run build`
+6. Output Directory: `dist`
+7. Add Environment Variables:
+   - `VITE_API_BASE_URL=https://your-backend.onrender.com/api`
+   - `VITE_GOOGLE_CLIENT_ID`
+   - `VITE_GOOGLE_MAPS_API_KEY`
+   - `VITE_GA4_MEASUREMENT_ID`
+8. Deploy!
+
+### 4. Post-Deployment
+1. Update your Google Cloud Credentials (OAuth) to include the live Vercel URL in Authorized Javascript Origins and Redirect URIs.
+2. Update the Google Maps API Key referrers to include the live URL.
+
+---
+
 ## 📡 API Endpoints
 
 ### Auth
-| Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| POST | `/api/auth/register` | — | Register with email + password |
-| POST | `/api/auth/login` | — | Login, returns JWT |
-| POST | `/api/auth/refresh` | Cookie | Rotate refresh token |
-| POST | `/api/auth/logout` | JWT | Invalidate tokens |
-| GET  | `/api/auth/google` | — | Initiate Google OAuth |
-| GET  | `/api/auth/google/callback` | — | OAuth callback |
-| GET  | `/api/auth/me` | JWT | Get current user |
+| Method | Endpoint | Auth | Body / Params | Response | Description |
+|--------|----------|------|---------------|----------|-------------|
+| POST | `/api/auth/register` | — | `{name, email, password}` | `{token, user}` | Register user |
+| POST | `/api/auth/login` | — | `{email, password}` | `{token, user}` | Login via credentials |
+| POST | `/api/auth/refresh` | Cookie | — | `{token}` | Rotate refresh token |
+| POST | `/api/auth/logout` | JWT | — | `200 OK` | Invalidate tokens |
+| GET  | `/api/auth/google` | — | — | Redirect | Initiate Google OAuth |
+| GET  | `/api/auth/google/callback` | — | `?code=...` | Redirect | OAuth callback |
+| GET  | `/api/auth/me` | JWT | — | `{user}` | Get current user profile |
 
 ### User
-| Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| GET    | `/api/user/profile` | JWT | Get profile |
-| PATCH  | `/api/user/profile` | JWT | Update profile |
-| PATCH  | `/api/user/preferences` | JWT | Update preferences |
-| DELETE | `/api/user/account` | JWT | Deactivate account |
+| Method | Endpoint | Auth | Body / Params | Response | Description |
+|--------|----------|------|---------------|----------|-------------|
+| GET    | `/api/user/profile` | JWT | — | `{user}` | Get profile details |
+| PATCH  | `/api/user/profile` | JWT | `{name}` | `{user}` | Update profile |
+| PATCH  | `/api/user/preferences` | JWT | `{country, language, ...}` | `{user}` | Update preferences |
+| DELETE | `/api/user/account` | JWT | — | `200 OK` | Deactivate account |
+| POST   | `/api/user/saved-elections/:id` | JWT | — | `{savedElections}` | Save election |
+| DELETE | `/api/user/saved-elections/:id` | JWT | — | `{savedElections}` | Remove saved election |
 
 ### Elections
-| Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| GET  | `/api/elections` | Optional | List elections (filterable) |
-| GET  | `/api/elections/countries` | — | Supported countries |
-| GET  | `/api/elections/timeline/:country` | — | Election timeline |
-| GET  | `/api/elections/:id` | Optional | Election details |
-| POST | `/api/elections/:id/bookmark` | JWT | Bookmark election |
+| Method | Endpoint | Auth | Body / Params | Response | Description |
+|--------|----------|------|---------------|----------|-------------|
+| GET  | `/api/elections` | Optional | `?page, limit, search, country` | `{elections, pagination}` | List elections |
+| GET  | `/api/elections/countries` | — | — | `[countries]` | Supported countries list |
+| GET  | `/api/elections/timeline/:country` | — | `?type` | `{timeline}` | AI-generated timeline |
+| GET  | `/api/elections/:id` | Optional | — | `{election}` | Election details |
 
 ### Chat (AI)
-| Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| POST   | `/api/chat/message` | Optional | Send message to Gemini |
-| GET    | `/api/chat/history` | JWT | Get conversation history |
-| DELETE | `/api/chat/history` | JWT | Clear history |
+| Method | Endpoint | Auth | Body / Params | Response | Description |
+|--------|----------|------|---------------|----------|-------------|
+| POST   | `/api/chat/message` | Optional | `{message, sessionId}` | `{response, sessionId}` | Send message to Gemini |
+| GET    | `/api/chat/history` | JWT | — | `[sessions]` | Get conversation history |
+| DELETE | `/api/chat/history` | JWT | — | `200 OK` | Clear history |
 
 ### Admin
-| Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| GET    | `/api/admin/dashboard` | Admin | Usage statistics |
-| GET    | `/api/admin/users` | Admin | Paginated user list |
-| PATCH  | `/api/admin/users/:id` | Admin | Update user role/status |
-| DELETE | `/api/admin/users/:id` | Admin | Hard delete user |
+| Method | Endpoint | Auth | Body / Params | Response | Description |
+|--------|----------|------|---------------|----------|-------------|
+| GET    | `/api/admin/dashboard` | Admin | — | `{stats, charts}` | Usage statistics |
+| GET    | `/api/admin/users` | Admin | `?page, limit, search` | `{users, pagination}` | Paginated user list |
+| PATCH  | `/api/admin/users/:id` | Admin | `{role, isActive}` | `{user}` | Update user role/status |
+| DELETE | `/api/admin/users/:id` | Admin | — | `200 OK` | Hard delete user |
+| POST   | `/api/admin/elections` | Admin | `{title, date, ...}` | `{election}` | Create election |
+| PUT    | `/api/admin/elections/:id` | Admin | `{title, date, ...}` | `{election}` | Update election |
+| DELETE | `/api/admin/elections/:id` | Admin | — | `200 OK` | Delete election |
 
 ### System
-| Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| GET    | `/api/health` | — | Health check + DB status |
+| Method | Endpoint | Auth | Body / Params | Response | Description |
+|--------|----------|------|---------------|----------|-------------|
+| GET    | `/api/health` | — | — | `{status: "ok", db: true}` | Health check + DB status |
 
 ---
 

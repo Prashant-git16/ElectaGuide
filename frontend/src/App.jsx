@@ -1,5 +1,12 @@
 import { useEffect, lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Toaster } from 'react-hot-toast';
+
+import { pageTransition } from '@utils/animations';
+import { ErrorBoundary } from '@components/ui/ErrorBoundary';
+import { LoadingScreen } from '@components/ui/LoadingScreen';
+
 import useAuthStore from '@store/authStore';
 import useUiStore   from '@store/uiStore';
 import AppLayout    from '@components/layout/AppLayout';
@@ -68,57 +75,71 @@ function GuestRoute({ children }) {
 
 // ── App ────────────────────────────────────────────────────
 export default function App() {
-  const { initializeAuth } = useAuthStore();
+  const { initializeAuth, isInitialized } = useAuthStore();
   const { initTheme }      = useUiStore();
+  const location = useLocation();
 
   useEffect(() => {
     initTheme();
     initializeAuth();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  if (!isInitialized) return <LoadingScreen />;
+
+  // Create an Animated Route wrapper
+  const Animated = ({ children }) => (
+    <motion.div variants={pageTransition} initial="initial" animate="animate" exit="exit" className="w-full h-full">
+      {children}
+    </motion.div>
+  );
+
   return (
-    <Suspense fallback={<PageLoader />}>
-      <Routes>
-        {/* ── Public ─────────────────────────────────────── */}
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/login" element={
-          <GuestRoute><LoginPage /></GuestRoute>
-        } />
+    <ErrorBoundary>
+      <Suspense fallback={<PageLoader />}>
+        <AnimatePresence mode="wait">
+          <Routes location={location} key={location.pathname}>
+            {/* ── Public ─────────────────────────────────────── */}
+            <Route path="/" element={<Animated><LandingPage /></Animated>} />
+            <Route path="/login" element={
+              <GuestRoute><Animated><LoginPage /></Animated></GuestRoute>
+            } />
 
-        {/* ── Public with layout ─────────────────────────── */}
-        <Route element={<AppLayout />}>
-          <Route path="/elections"     element={<ElectionsPage />} />
-          <Route path="/elections/:id" element={<ElectionDetail />} />
-          <Route path="/guide"         element={<VotingGuidePage />} />
-        </Route>
+            {/* ── Public with layout ─────────────────────────── */}
+            <Route element={<AppLayout />}>
+              <Route path="/elections"     element={<Animated><ElectionsPage /></Animated>} />
+              <Route path="/elections/:id" element={<Animated><ElectionDetail /></Animated>} />
+              <Route path="/guide"         element={<Animated><VotingGuidePage /></Animated>} />
+            </Route>
 
-        {/* ── Protected with layout ──────────────────────── */}
-        <Route element={
-          <ProtectedRoute><AppLayout showSidebar /></ProtectedRoute>
-        }>
-          <Route path="/dashboard"        element={<UserDashboard />} />
-          <Route path="/chat"             element={<ChatPage />} />
-          <Route path="/chat/:sessionId"  element={<ChatPage />} />
-          <Route path="/map"              element={<PollingMapPage />} />
-          <Route path="/profile"          element={<ProfilePage />} />
-        </Route>
+            {/* ── Protected with layout ──────────────────────── */}
+            <Route element={
+              <ProtectedRoute><AppLayout showSidebar /></ProtectedRoute>
+            }>
+              <Route path="/dashboard"        element={<Animated><UserDashboard /></Animated>} />
+              <Route path="/chat"             element={<Animated><ChatPage /></Animated>} />
+              <Route path="/chat/:sessionId"  element={<Animated><ChatPage /></Animated>} />
+              <Route path="/map"              element={<Animated><PollingMapPage /></Animated>} />
+              <Route path="/profile"          element={<Animated><ProfilePage /></Animated>} />
+            </Route>
 
-        {/* ── Admin ──────────────────────────────────────── */}
-        <Route path="/admin" element={
-          <AdminRoute>
-            <AdminLayout />
-          </AdminRoute>
-        }>
-          <Route index element={<Navigate to="/admin/dashboard" replace />} />
-          <Route path="dashboard"  element={<AdminDashboard />} />
-          <Route path="users"      element={<AdminUsers />} />
-          <Route path="elections"  element={<AdminElections />} />
-          <Route path="analytics"  element={<AdminAnalytics />} />
-        </Route>
+            {/* ── Admin ──────────────────────────────────────── */}
+            <Route path="/admin" element={
+              <AdminRoute>
+                <AdminLayout />
+              </AdminRoute>
+            }>
+              <Route index element={<Navigate to="/admin/dashboard" replace />} />
+              <Route path="dashboard"  element={<Animated><AdminDashboard /></Animated>} />
+              <Route path="users"      element={<Animated><AdminUsers /></Animated>} />
+              <Route path="elections"  element={<Animated><AdminElections /></Animated>} />
+              <Route path="analytics"  element={<Animated><AdminAnalytics /></Animated>} />
+            </Route>
 
-        {/* ── 404 ────────────────────────────────────────── */}
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </Suspense>
+            {/* ── 404 ────────────────────────────────────────── */}
+            <Route path="*" element={<Animated><NotFoundPage /></Animated>} />
+          </Routes>
+        </AnimatePresence>
+      </Suspense>
+    </ErrorBoundary>
   );
 }
