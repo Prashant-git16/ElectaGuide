@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ElectaGuide – AI-powered Election Intelligence Assistant. Learn voter registration, polling stations, election timelines, and civic rights worldwide." />
+  <meta property="og:title" content="ElectaGuide – Election Intelligence Assistant" />
+  <meta property="og:description" content="AI-powered civic education: understand elections, find polling stations, add key dates to your calendar." />
+  <meta property="og:type" content="website" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://maps.googleapis.com https://accounts.google.com https://apis.google.com https://www.googletagmanager.com https://cdn.jsdelivr.net 'nonce-elg2024'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https://generativelanguage.googleapis.com https://www.googleapis.com https://accounts.google.com https://www.google-analytics.com; frame-src https://accounts.google.com;" />
+  <title>ElectaGuide – Your Election Intelligence Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://maps.googleapis.com" />
+  <link rel="preconnect" href="https://accounts.google.com" />
+  <link rel="preconnect" href="https://generativelanguage.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js" integrity="sha384-+VfUPEb0PdtChMwmBcBmykRMDd+v6D/oFmB3rZM/puCMDYcIvF968OimRh4KQY9a" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="styles/main.css" />
+  <script nonce="elg2024" async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+  <script nonce="elg2024">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GA_MEASUREMENT_ID',{anonymize_ip:true});</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗳️</text></svg>" />
+</head>
+<body>
+  <a href="#main-content" class="skip-nav">Skip to main content</a>
+
+  <div id="consent-banner" class="consent-banner" role="dialog" aria-labelledby="consent-title" aria-modal="true" hidden>
+    <div class="consent-banner__content">
+      <p id="consent-title" class="consent-banner__text">🍪 We use Google Analytics to understand civic education engagement. No personal data collected.</p>
+      <div class="consent-banner__actions">
+        <button id="consent-accept" class="btn btn--primary btn--sm">Accept</button>
+        <button id="consent-decline" class="btn btn--ghost btn--sm">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <header class="header" role="banner">
+    <div class="header__inner container">
+      <a href="#home" class="header__logo" aria-label="ElectaGuide Home">
+        <span class="header__logo-icon" aria-hidden="true">🗳️</span>
+        <span class="header__logo-text">Electa<strong>Guide</strong></span>
+      </a>
+      <nav class="nav" role="navigation" aria-label="Main navigation">
+        <ul class="nav__list" role="list">
+          <li><a href="#home" class="nav__link nav__link--active" data-section="home">Assistant</a></li>
+          <li><a href="#timeline" class="nav__link" data-section="timeline">Timeline</a></li>
+          <li><a href="#guide" class="nav__link" data-section="guide">Voting Guide</a></li>
+          <li><a href="#map" class="nav__link" data-section="map">Find Polling Station</a></li>
+          <li><a href="#about" class="nav__link" data-section="about">About</a></li>
+        </ul>
+      </nav>
+      <div class="header__controls">
+        <label for="lang-select" class="sr-only">Select language</label>
+        <select id="lang-select" class="lang-selector__select" aria-label="Language selector">
+          <option value="en">🇺🇸 EN</option>
+          <option value="es">🇪🇸 ES</option>
+          <option value="fr">🇫🇷 FR</option>
+          <option value="hi">🇮🇳 HI</option>
+          <option value="ar">🇸🇦 AR</option>
+        </select>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+          <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+        </button>
+        <div id="auth-container" class="auth-container">
+          <button id="sign-in-btn" class="btn btn--primary btn--sm" aria-label="Sign in with Google">
+            <span aria-hidden="true">👤</span> Sign In
+          </button>
+          <div id="user-profile" class="user-profile" hidden>
+            <img id="user-avatar" class="user-profile__avatar" src="" alt="" width="32" height="32" />
+            <span id="user-name" class="user-profile__name"></span>
+            <button id="sign-out-btn" class="btn btn--ghost btn--sm">Sign Out</button>
+          </div>
+        </div>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="mobile-menu-btn__bar" aria-hidden="true"></span>
+          <span class="mobile-menu-btn__bar" aria-hidden="true"></span>
+          <span class="mobile-menu-btn__bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-label="Navigation menu" aria-modal="true" hidden>
+    <div class="mobile-drawer__backdrop"></div>
+    <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+      <button id="mobile-drawer-close" class="mobile-drawer__close" aria-label="Close navigation menu">✕</button>
+      <ul class="mobile-drawer__list" role="list">
+        <li><a href="#home" class="mobile-drawer__link" data-section="home">🤖 Assistant</a></li>
+        <li><a href="#timeline" class="mobile-drawer__link" data-section="timeline">📅 Timeline</a></li>
+        <li><a href="#guide" class="mobile-drawer__link" data-section="guide">📋 Voting Guide</a></li>
+        <li><a href="#map" class="mobile-drawer__link" data-section="map">🗺️ Find Polling Station</a></li>
+        <li><a href="#about" class="mobile-drawer__link" data-section="about">ℹ️ About</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main id="main-content" class="main" role="main">
+
+    <!-- HOME / CHAT -->
+    <section id="home" class="section section--home" aria-label="AI Election Assistant">
+      <div class="hero">
+        <div class="hero__content">
+          <h1 class="hero__title">
+            <span class="hero__title-accent">ElectaGuide</span><br />Your Election Intelligence Assistant
+          </h1>
+          <p class="hero__subtitle">Understand election processes, find polling stations, and exercise your civic rights – powered by Google Gemini AI.</p>
+          <div class="hero__features" aria-label="Key features">
+            <span class="feature-pill">🤖 AI-Powered</span>
+            <span class="feature-pill">🗺️ Polling Finder</span>
+            <span class="feature-pill">📅 Calendar Sync</span>
+            <span class="feature-pill">🌍 Worldwide</span>
+          </div>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__orb hero__orb--1"></div>
+          <div class="hero__orb hero__orb--2"></div>
+          <div class="hero__orb hero__orb--3"></div>
+        </div>
+      </div>
+      <div class="chat-container" role="region" aria-label="Chat with ElectaGuide">
+        <div id="chat-messages" class="chat__messages" role="log" aria-live="polite" aria-label="Conversation history" tabindex="0">
+          <article class="chat__message chat__message--ai" aria-label="ElectaGuide welcome message">
+            <div class="chat__avatar" aria-hidden="true">🗳️</div>
+            <div class="chat__bubble chat__bubble--ai">
+              <div class="chat__content">
+                <p>Hello! I'm <strong>ElectaGuide</strong>, your AI-powered civic education assistant. 👋</p>
+                <p>I can help you with voter registration, polling stations, ballot understanding, election timelines, and mail-in voting procedures. What would you like to know today?</p>
+              </div>
+              <time class="chat__timestamp" datetime=""></time>
+            </div>
+          </article>
+        </div>
+        <div id="suggested-questions" class="chat__suggestions" role="group" aria-label="Suggested questions">
+          <p class="chat__suggestions-label">Try asking:</p>
+          <div class="chat__suggestions-chips">
+            <button class="suggestion-chip" data-query="How do I register to vote?">How do I register to vote?</button>
+            <button class="suggestion-chip" data-query="When is the next major election?">When is the next election?</button>
+            <button class="suggestion-chip" data-query="How does mail-in voting work?">Mail-in voting?</button>
+            <button class="suggestion-chip" data-query="Find my polling station">Find polling station</button>
+            <button class="suggestion-chip" data-query="Explain the electoral college">Electoral college</button>
+            <button class="suggestion-chip" data-query="What ID do I need to vote?">What ID to vote?</button>
+          </div>
+        </div>
+        <div class="chat__input-area" role="form" aria-label="Send a message">
+          <div class="chat__input-wrapper">
+            <label for="chat-input" class="sr-only">Ask ElectaGuide about elections</label>
+            <textarea id="chat-input" class="chat__input" placeholder="Ask about elections, voting, registration..." rows="1" maxlength="1000" aria-label="Your message" aria-describedby="char-counter input-hint"></textarea>
+            <div class="chat__input-meta">
+              <span id="char-counter" class="char-counter" aria-live="polite" aria-atomic="true">0 / 1000</span>
+              <span id="input-hint" class="sr-only">Press Enter to send, Shift+Enter for new line</span>
+            </div>
+            <button id="send-btn" class="chat__send-btn" aria-label="Send message" disabled>
+              <span aria-hidden="true">➤</span>
+            </button>
+          </div>
+          <p class="chat__disclaimer"><span aria-hidden="true">⚠️</span> ElectaGuide provides general civic education. Always verify with your official government election website.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section id="timeline" class="section section--timeline" aria-label="Election Timeline Visualizer" hidden>
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title">📅 Election Timeline Visualizer</h2>
+          <p class="section__subtitle">Explore election timelines for countries around the world</p>
+        </header>
+        <div class="timeline-controls">
+          <div class="form-group">
+            <label for="timeline-country" class="form-label">Select Country</label>
+            <select id="timeline-country" class="form-select" aria-label="Select country for election timeline">
+              <option value="">— Choose a country —</option>
+              <option value="US">🇺🇸 United States</option>
+              <option value="IN">🇮🇳 India</option>
+              <option value="UK">🇬🇧 United Kingdom</option>
+              <option value="EU">🇪🇺 European Union</option>
+              <option value="CA">🇨🇦 Canada</option>
+              <option value="AU">🇦🇺 Australia</option>
+              <option value="FR">🇫🇷 France</option>
+              <option value="DE">🇩🇪 Germany</option>
+              <option value="BR">🇧🇷 Brazil</option>
+              <option value="MX">🇲🇽 Mexico</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="timeline-type" class="form-label">Election Type</label>
+            <select id="timeline-type" class="form-select" aria-label="Select election type">
+              <option value="general">General Election</option>
+              <option value="primary">Primary</option>
+              <option value="local">Local / Municipal</option>
+              <option value="referendum">Referendum</option>
+            </select>
+          </div>
+          <button id="generate-timeline-btn" class="btn btn--primary"><span aria-hidden="true">📊</span> Generate Timeline</button>
+          <button id="export-timeline-btn" class="btn btn--outline" aria-label="Export timeline as PDF" hidden><span aria-hidden="true">📥</span> Export PDF</button>
+          <button id="add-to-calendar-btn" class="btn btn--outline" aria-label="Add election dates to Google Calendar" hidden><span aria-hidden="true">📅</span> Add to Calendar</button>
+        </div>
+        <div id="timeline-display" class="timeline" role="region" aria-label="Election timeline" aria-live="polite">
+          <div class="timeline__empty">
+            <span aria-hidden="true">🗓️</span>
+            <p>Select a country above to view its election timeline</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOTING GUIDE -->
+    <section id="guide" class="section section--guide" aria-label="Personalized Voting Guide" hidden>
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title">📋 Your Personalized Voting Guide</h2>
+          <p class="section__subtitle">Step-by-step checklist to make sure you're ready to vote</p>
+        </header>
+        <div class="guide-controls">
+          <div class="form-group">
+            <label for="guide-country" class="form-label">Country</label>
+            <select id="guide-country" class="form-select" aria-label="Select your country">
+              <option value="">— Choose your country —</option>
+              <option value="US">🇺🇸 United States</option>
+              <option value="IN">🇮🇳 India</option>
+              <option value="UK">🇬🇧 United Kingdom</option>
+              <option value="CA">🇨🇦 Canada</option>
+              <option value="AU">🇦🇺 Australia</option>
+              <option value="OTHER">🌍 Other Country</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="guide-election-type" class="form-label">Election Type</label>
+            <select id="guide-election-type" class="form-select" aria-label="Select election type for guide">
+              <option value="general">General Election</option>
+              <option value="primary">Primary</option>
+              <option value="local">Local Election</option>
+            </select>
+          </div>
+          <button id="generate-guide-btn" class="btn btn--primary"><span aria-hidden="true">✨</span> Generate My Guide</button>
+          <button id="print-guide-btn" class="btn btn--outline" hidden><span aria-hidden="true">🖨️</span> Print Guide</button>
+        </div>
+        <div id="voting-checklist" class="voting-guide" role="region" aria-label="Voting checklist" aria-live="polite">
+          <div class="voting-guide__empty">
+            <span aria-hidden="true">📝</span>
+            <p>Select your country and election type to generate your personalized voting guide</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POLLING STATION MAP -->
+    <section id="map" class="section section--map" aria-label="Polling Station Finder" hidden>
+      <div class="container container--full">
+        <header class="section__header">
+          <h2 class="section__title">🗺️ Find Polling Stations Near You</h2>
+          <p class="section__subtitle">Locate nearby polling stations, early voting centers, and election offices</p>
+        </header>
+        <div class="map-controls">
+          <div class="map-search">
+            <label for="map-search-input" class="sr-only">Search address for polling stations</label>
+            <input id="map-search-input" type="search" class="map-search__input" placeholder="Enter your address to find polling stations..." aria-label="Search for polling stations" maxlength="200" />
+            <button id="map-search-btn" class="btn btn--primary" aria-label="Search for polling stations"><span aria-hidden="true">🔍</span> Search</button>
+            <button id="map-location-btn" class="btn btn--outline" aria-label="Use my current location"><span aria-hidden="true">📍</span> Use My Location</button>
+          </div>
+          <div class="map-filters" role="group" aria-label="Filter polling stations">
+            <label class="filter-label"><input type="checkbox" id="filter-accessible" class="filter-checkbox" /><span>♿ ADA Accessible</span></label>
+            <label class="filter-label"><input type="checkbox" id="filter-early-voting" class="filter-checkbox" /><span>🗳️ Early Voting</span></label>
+            <label class="filter-label"><input type="checkbox" id="filter-extended-hours" class="filter-checkbox" /><span>🕐 Extended Hours</span></label>
+          </div>
+        </div>
+        <div class="map-view" role="region" aria-label="Polling stations map and list">
+          <div id="map-canvas" class="map-view__canvas" aria-label="Google Map showing polling stations" role="application"></div>
+          <div class="map-view__list" role="complementary" aria-label="Polling stations list">
+            <div id="stations-list" class="stations-list" aria-live="polite">
+              <div class="stations-list__empty">
+                <span aria-hidden="true">📍</span>
+                <p>Search for an address or use your location to find nearby polling stations</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section section--about" aria-label="About ElectaGuide" hidden>
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title">About ElectaGuide</h2>
+          <p class="section__subtitle">Empowering citizens through civic education</p>
+        </header>
+        <div class="about-grid">
+          <article class="about-card"><div class="about-card__icon" aria-hidden="true">🎯</div><h3 class="about-card__title">Our Mission</h3><p class="about-card__text">ElectaGuide democratizes access to election information. Every citizen deserves clear, unbiased guidance on how to participate in democracy – regardless of their background or location.</p></article>
+          <article class="about-card"><div class="about-card__icon" aria-hidden="true">🤖</div><h3 class="about-card__title">Powered by Google AI</h3><p class="about-card__text">Our assistant uses Google Gemini 1.5 Flash to provide accurate, non-partisan answers about election processes worldwide. AI responses are strictly civic education – never political endorsements.</p></article>
+          <article class="about-card"><div class="about-card__icon" aria-hidden="true">🔒</div><h3 class="about-card__title">Privacy &amp; Security</h3><p class="about-card__text">We collect no personal data. Analytics track only civic education metrics. OAuth tokens are stored in sessionStorage only and cleared on sign-out. Open source under MIT License.</p></article>
+          <article class="about-card"><div class="about-card__icon" aria-hidden="true">🏆</div><h3 class="about-card__title">Hack2Skill Hackathon</h3><p class="about-card__text">Built for the Hack2Skill International Hackathon. ElectaGuide showcases the power of Google Services applied to a real-world civic problem: helping citizens participate in democracy.</p></article>
+          <article class="about-card"><div class="about-card__icon" aria-hidden="true">♿</div><h3 class="about-card__title">Accessibility First</h3><p class="about-card__text">Built to WCAG 2.1 AA standards. Full keyboard navigation, screen reader support, high contrast ratios, and reduced motion support – because democracy must be accessible to everyone.</p></article>
+          <article class="about-card"><div class="about-card__icon" aria-hidden="true">🌍</div><h3 class="about-card__title">Global Coverage</h3><p class="about-card__text">Election data and timelines for 20+ countries. Available in English, Spanish, French, Hindi, and Arabic. Coverage expanding with each update.</p></article>
+        </div>
+        <div class="tech-stack">
+          <h3 class="tech-stack__title">Built With</h3>
+          <div class="tech-stack__grid" role="list" aria-label="Technologies used">
+            <div class="tech-badge" role="listitem">Google Gemini AI</div>
+            <div class="tech-badge" role="listitem">Google Maps API</div>
+            <div class="tech-badge" role="listitem">Google Calendar API</div>
+            <div class="tech-badge" role="listitem">Google OAuth 2.0</div>
+            <div class="tech-badge" role="listitem">Google Analytics 4</div>
+            <div class="tech-badge" role="listitem">Vanilla JS ES6+</div>
+            <div class="tech-badge" role="listitem">HTML5 / CSS3</div>
+            <div class="tech-badge" role="listitem">DOMPurify</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner container">
+      <div class="footer__brand">
+        <a href="#home" class="footer__logo" aria-label="ElectaGuide Home"><span aria-hidden="true">🗳️</span> ElectaGuide</a>
+        <p class="footer__tagline">Empowering voters through knowledge</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <ul class="footer__links" role="list">
+          <li><a href="#home" class="footer__link">AI Assistant</a></li>
+          <li><a href="#timeline" class="footer__link">Timeline</a></li>
+          <li><a href="#guide" class="footer__link">Voting Guide</a></li>
+          <li><a href="#map" class="footer__link">Find Polling Station</a></li>
+          <li><a href="#about" class="footer__link">About</a></li>
+        </ul>
+      </nav>
+      <div class="footer__legal">
+        <p>Built for <strong>Hack2Skill</strong> International Hackathon</p>
+        <p><span aria-hidden="true">⚠️</span> Always verify election information with your official government election authority.</p>
+        <p class="footer__copyright">© 2024 ElectaGuide. MIT License. Non-partisan. Non-commercial.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js" onerror="console.warn('config.js not found – copy config.example.js and add your API keys.');window.ELECTAGUIDE_CONFIG={GEMINI_API_KEY:'',MAPS_API_KEY:'',OAUTH_CLIENT_ID:'',GA_MEASUREMENT_ID:'',PROXY_URL:''};"></script>
+  <script type="module" src="scripts/app.js"></script>
+</body>
+</html>

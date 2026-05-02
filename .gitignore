@@ -1,0 +1,166 @@
+# ============================================================
+# ElectaGuide — .gitignore
+# ============================================================
+
+# ── Environment & Secrets ──────────────────────────────────
+.env
+.env.local
+.env.development
+.env.production
+.env.staging
+.env.test
+config.js
+# Keep example files
+!.env.example
+!config.example.js
+
+# ── Node.js ───────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm
+.yarn/
+.pnp
+.pnp.js
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ── Build Outputs ─────────────────────────────────────────
+dist/
+build/
+out/
+.output/
+frontend/dist/
+frontend/build/
+backend/dist/
+
+# ── Vite ──────────────────────────────────────────────────
+*.local
+.vite/
+vite.config.js.timestamp-*
+
+# ── Logs ──────────────────────────────────────────────────
+logs/
+*.log
+*.log.*
+log/
+
+# ── Testing ───────────────────────────────────────────────
+coverage/
+.nyc_output/
+junit.xml
+test-results/
+
+# ── Python ────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv/
+*.egg-info/
+dist/
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pytype/
+.pyre/
+
+# ── OS Files ──────────────────────────────────────────────
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Thumbs.db:encdata
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.directory
+
+# ── IDE & Editor ──────────────────────────────────────────
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+.history/
+
+# JetBrains (WebStorm, IntelliJ)
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Sublime Text
+*.tmlanguage.cache
+*.tmPreferences.cache
+*.stTheme.cache
+*.sublime-workspace
+*.sublime-project
+
+# Vim / Emacs
+*.swp
+*.swo
+*.swn
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+
+# ── Temporary Files ───────────────────────────────────────
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# ── Upload / Media ────────────────────────────────────────
+uploads/
+public/uploads/
+*.mp4
+*.mov
+
+# ── Certificates / Keys ───────────────────────────────────
+*.pem
+*.key
+*.cert
+*.crt
+*.p12
+*.pfx
+*.jks
+service-account.json
+firebase-credentials.json
+google-credentials.json
+
+# ── MongoDB ───────────────────────────────────────────────
+*.mongodump/
+dump/
+
+# ── Misc ──────────────────────────────────────────────────
+.cache/
+.parcel-cache/
+.turbo/
+.eslintcache
+.stylelintcache

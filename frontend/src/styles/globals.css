@@ -1,0 +1,369 @@
+/* ============================================================
+   ElectaGuide — Global CSS
+   Civic Gold Design System
+   ============================================================ */
+
+/* ── Google Fonts ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ── Tailwind Directives ──────────────────────────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties ────────────────────────────────── */
+:root {
+  /* Brand Colors */
+  --color-navy:      #0A2342;
+  --color-gold:      #C9A84C;
+  --color-gold-light:#E8D5A0;
+  --color-parchment: #F8F6F1;
+  --color-midnight:  #0D1B2A;
+  --color-sage:      #2D6A4F;
+  --color-ember:     #E76F51;
+
+  /* Semantic */
+  --color-bg:       var(--color-parchment);
+  --color-bg-card:  #FFFFFF;
+  --color-text:     #1A1F2E;
+  --color-text-muted: #6B7280;
+  --color-border:   #E5E0D5;
+  --color-border-focus: var(--color-gold);
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Source Sans 3', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', Consolas, monospace;
+
+  /* Spacing */
+  --sidebar-width:        240px;
+  --navbar-height:        64px;
+  --transition-fast:      150ms ease;
+  --transition-base:      250ms ease;
+  --transition-slow:      400ms ease;
+
+  /* Shadows */
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md:   0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-lg:   0 10px 15px rgba(0,0,0,0.08), 0 4px 6px rgba(0,0,0,0.05);
+  --shadow-xl:   0 20px 25px rgba(0,0,0,0.10), 0 10px 10px rgba(0,0,0,0.04);
+  --shadow-gold: 0 0 0 3px rgba(201, 168, 76, 0.35);
+}
+
+/* Dark mode overrides */
+.dark {
+  --color-bg:         var(--color-midnight);
+  --color-bg-card:    #162032;
+  --color-text:       #F0EDE8;
+  --color-text-muted: #9CA3AF;
+  --color-border:     #2A3A4A;
+}
+
+/* ── Base Resets ──────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    transition: background-color var(--transition-base), color var(--transition-base);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-text);
+  }
+
+  a {
+    color: var(--color-gold);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+  a:hover { color: #A88A38; }
+
+  img, svg { display: block; max-width: 100%; }
+
+  button {
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+
+  input, textarea, select {
+    font-family: var(--font-body);
+    outline: none;
+  }
+
+  code, pre {
+    font-family: var(--font-mono);
+  }
+}
+
+/* ── Custom Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: #A88A38; }
+
+/* Firefox */
+* { scrollbar-width: thin; scrollbar-color: var(--color-gold) transparent; }
+
+/* ── Text Selection ───────────────────────────────────────── */
+::selection {
+  background-color: rgba(201, 168, 76, 0.25);
+  color: var(--color-navy);
+}
+.dark ::selection {
+  background-color: rgba(201, 168, 76, 0.35);
+  color: #F0EDE8;
+}
+
+/* ── Focus Ring ───────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Component Utilities ──────────────────────────────────── */
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none;
+  }
+  .btn-primary {
+    @apply btn bg-gold-500 text-midnight-500 hover:bg-gold-600 active:scale-[0.98] shadow-md hover:shadow-lg;
+  }
+  .btn-secondary {
+    @apply btn bg-navy-500 text-white hover:bg-navy-600 active:scale-[0.98];
+  }
+  .btn-outline {
+    @apply btn border-2 border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-midnight-500 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn text-current hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.98];
+  }
+  .btn-danger {
+    @apply btn bg-ember-500 text-white hover:bg-ember-600 active:scale-[0.98];
+  }
+  .btn-lg {
+    @apply px-8 py-3.5 text-base rounded-xl;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs rounded-md;
+  }
+  .btn-icon {
+    @apply btn p-2 rounded-lg;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white dark:bg-midnight-500/60 rounded-2xl border border-parchment-300 dark:border-midnight-200/20 shadow-card;
+  }
+  .card-hover {
+    @apply card transition-all duration-300 hover:shadow-card-lg hover:-translate-y-1 hover:border-gold-300 dark:hover:border-gold-700;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full px-4 py-2.5 rounded-lg border border-parchment-300 dark:border-midnight-200/30 bg-white dark:bg-midnight-500/50 text-sm text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 transition-all duration-150 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none;
+  }
+  .label {
+    @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .badge-gold   { @apply badge bg-gold-100  text-gold-800  dark:bg-gold-900/30  dark:text-gold-300; }
+  .badge-navy   { @apply badge bg-navy-100  text-navy-800  dark:bg-navy-900/50  dark:text-navy-200; }
+  .badge-sage   { @apply badge bg-sage-100  text-sage-800  dark:bg-sage-900/30  dark:text-sage-300; }
+  .badge-ember  { @apply badge bg-ember-100 text-ember-800 dark:bg-ember-900/30 dark:text-ember-300; }
+
+  /* Glass morphism */
+  .glass {
+    @apply bg-white/10 dark:bg-white/5 backdrop-blur-md border border-white/20 dark:border-white/10;
+  }
+  .glass-card {
+    @apply bg-white/80 dark:bg-midnight-500/80 backdrop-blur-md border border-white/50 dark:border-white/10 rounded-2xl shadow-card;
+  }
+
+  /* Page sections */
+  .section { @apply py-16 md:py-24; }
+  .container-app { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+
+  /* Headings */
+  .heading-xl { @apply font-display text-4xl md:text-5xl lg:text-6xl font-bold; }
+  .heading-lg { @apply font-display text-3xl md:text-4xl font-bold; }
+  .heading-md { @apply font-display text-2xl md:text-3xl font-bold; }
+  .heading-sm { @apply font-display text-xl font-semibold; }
+
+  /* Gold divider */
+  .divider-gold {
+    @apply relative my-12 flex items-center;
+  }
+  .divider-gold::before, .divider-gold::after {
+    content: '';
+    @apply flex-1 border-t border-gold-200 dark:border-gold-900/50;
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-gradient-to-r from-gold-400 via-gold-500 to-gold-300 bg-clip-text text-transparent;
+  }
+  .text-gradient-navy {
+    @apply bg-gradient-to-r from-navy-400 to-navy-600 bg-clip-text text-transparent;
+  }
+
+  /* Loading skeleton */
+  .skeleton {
+    @apply bg-gray-200 dark:bg-gray-700 rounded animate-pulse;
+  }
+}
+
+/* ── Custom Animations ────────────────────────────────────── */
+@layer utilities {
+  .animate-fade-in-up    { animation: fadeInUp 0.6s ease-out forwards; }
+  .animate-slide-in-left { animation: slideInLeft 0.5s ease-out forwards; }
+  .animate-slide-in-right{ animation: slideInRight 0.5s ease-out forwards; }
+  .animate-float         { animation: float 6s ease-in-out infinite; }
+  .animate-gradient      { animation: gradient 8s ease infinite; background-size: 200% 200%; }
+
+  /* Delay utilities */
+  .delay-100  { animation-delay: 100ms; }
+  .delay-200  { animation-delay: 200ms; }
+  .delay-300  { animation-delay: 300ms; }
+  .delay-500  { animation-delay: 500ms; }
+  .delay-700  { animation-delay: 700ms; }
+  .delay-1000 { animation-delay: 1000ms; }
+
+  /* Opacity hidden initial state */
+  .opacity-0-init { opacity: 0; }
+}
+
+/* ── Keyframes ────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-14px); }
+}
+@keyframes gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Shimmer loading effect ───────────────────────────────── */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.4) 50%,
+    rgba(255,255,255,0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s linear infinite;
+}
+
+/* ── Reduced motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Prose / markdown output ──────────────────────────────── */
+.prose-civic {
+  @apply text-base leading-relaxed;
+  p    { @apply mb-3; }
+  ul   { @apply list-disc pl-5 mb-3 space-y-1; }
+  ol   { @apply list-decimal pl-5 mb-3 space-y-1; }
+  strong { @apply font-semibold text-navy-500 dark:text-gold-300; }
+  code   { @apply font-mono text-sm bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded; }
+  h3, h4 { @apply font-display font-semibold mt-4 mb-2; }
+}
+
+/* ── Hero gradient mesh ───────────────────────────────────── */
+.hero-gradient {
+  background: radial-gradient(ellipse at 20% 20%, rgba(10,35,66,0.95) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 80%, rgba(13,27,42,0.9) 0%, transparent 60%),
+              radial-gradient(ellipse at 50% 50%, rgba(8,20,40,1) 0%, transparent 100%),
+              linear-gradient(135deg, #0A2342 0%, #0D1B2A 50%, #071020 100%);
+}
+
+/* ── Mesh grid overlay ────────────────────────────────────── */
+.mesh-grid {
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ── Page transitions ─────────────────────────────────────── */
+.page-enter       { opacity: 0; transform: translateY(12px); }
+.page-enter-active{ opacity: 1; transform: translateY(0); transition: opacity 300ms, transform 300ms; }
+.page-exit        { opacity: 1; }
+.page-exit-active  { opacity: 0; transition: opacity 200ms; }
+
+/* ── Sidebar nav active state ─────────────────────────────── */
+.nav-link {
+  @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 text-gray-600 dark:text-gray-400 hover:bg-navy-50 dark:hover:bg-white/5 hover:text-navy-600 dark:hover:text-white;
+}
+.nav-link.active {
+  @apply bg-gold-50 dark:bg-gold-900/20 text-navy-600 dark:text-gold-400 font-semibold;
+  box-shadow: inset 3px 0 0 var(--color-gold);
+}
+
+/* ── Election card phase bar ──────────────────────────────── */
+.phase-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-gold);
+}
+
+/* ── Chat bubble styles ───────────────────────────────────── */
+.chat-bubble-user {
+  @apply bg-navy-500 text-white rounded-2xl rounded-br-sm px-4 py-3 max-w-[80%] ml-auto;
+}
+.chat-bubble-ai {
+  @apply bg-white dark:bg-midnight-500/80 border border-parchment-300 dark:border-midnight-200/20 text-gray-800 dark:text-gray-100 rounded-2xl rounded-bl-sm px-4 py-3 max-w-[80%] shadow-sm;
+}
